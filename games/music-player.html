@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辉辉音乐台 · 加载中…</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1220;color:#e8eef7;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  #loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+  #loader h1{font-size:22px;font-weight:400;letter-spacing:4px;opacity:.85;}
+  #bar{width:240px;height:8px;border:1px solid #6b7a99;border-radius:4px;overflow:hidden;}
+  #bar > i{display:block;height:100%;width:0;background:#e0b45a;transition:width .25s;}
+  #tip{font-size:13px;opacity:.6;}
+  #game{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;}
+</style>
+</head>
+<body>
+  <div id="loader">
+    <h1>辉辉音乐台</h1>
+    <div id="bar"><i id="fill"></i></div>
+    <div id="tip">正在调音…</div>
+  </div>
+  <iframe id="game" allow="autoplay; fullscreen; microphone"></iframe>
+<script>
+(function(){
+  var parts = [
+    "music-player-part1.bin",
+    "music-player-part2.bin"
+  ];
+  var fill = document.getElementById("fill");
+  var tip  = document.getElementById("tip");
+  var fr   = document.getElementById("game");
+
+  function fail(msg){ tip.textContent = "加载失败：" + msg; }
+
+  (async function(){
+    try{
+      var buffers = [];
+      for (var i = 0; i < parts.length; i++){
+        var resp = await fetch(parts[i], {cache:"force-cache"});
+        if (!resp.ok) throw new Error(parts[i] + " HTTP " + resp.status);
+        buffers.push(new Uint8Array(await resp.arrayBuffer()));
+        fill.style.width = Math.round(((i + 1) / parts.length) * 100) + "%";
+        tip.textContent = "已加载 " + (i + 1) + " / " + parts.length;
+      }
+      var total = buffers.reduce(function(s, a){ return s + a.length; }, 0);
+      var all = new Uint8Array(total);
+      var off = 0;
+      for (var k = 0; k < buffers.length; k++){ all.set(buffers[k], off); off += buffers[k].length; }
+      var html = new TextDecoder("utf-8").decode(all);
+      tip.textContent = "正在启动…";
+      fr.srcdoc = html;
+      fr.addEventListener("load", function(){
+        document.getElementById("loader").style.display = "none";
+        fr.style.display = "block";
+      });
+      setTimeout(function(){
+        if (fr.style.display !== "block"){
+          document.getElementById("loader").style.display = "none";
+          fr.style.display = "block";
+        }
+      }, 8000);
+    }catch(e){ fail(e.message || e); }
+  })();
+})();
+</script>
+</body>
+</html>
