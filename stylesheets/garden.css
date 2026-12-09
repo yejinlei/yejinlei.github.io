@@ -511,3 +511,15 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== 亲子时光 · 和辉辉一起:一行两卡,卡片与图更紧凑 ===== */
+#family .cards {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  #family .cards {
+    grid-template-columns: 1fr;
+  }
+}
