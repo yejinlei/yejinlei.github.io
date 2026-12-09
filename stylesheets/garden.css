@@ -512,10 +512,16 @@ section {
   }
 }
 
-/* ===== 亲子时光 · 和辉辉一起:一行两卡,卡片与图更紧凑 ===== */
+/* ===== 亲子时光 · 和辉辉一起:一行三卡,卡片与图更紧凑 ===== */
 #family .cards {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+
+@media (max-width: 900px) {
+  #family .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
