@@ -493,3 +493,21 @@ section {
     right: 6%;
   }
 }
+
+/* ===== 单本精研 · 一册一山河:一行三本,卡片与图更紧凑 ===== */
+#single .cards {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  #single .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  #single .cards {
+    grid-template-columns: 1fr;
+  }
+}
