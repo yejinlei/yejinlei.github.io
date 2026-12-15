@@ -529,3 +529,15 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== 青史如镜 · 史书本体:一行两卡,卡片与图更紧凑 ===== */
+#history .cards {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  #history .cards {
+    grid-template-columns: 1fr;
+  }
+}
