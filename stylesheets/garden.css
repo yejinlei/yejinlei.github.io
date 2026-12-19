@@ -541,3 +541,53 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+/*-------------------------------------------------------------------------------
+  史书入口网格(青史如镜 · 史书本体)
+-------------------------------------------------------------------------------*/
+.hist-entries {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.hist-entries .card-body {
+  padding: 14px 16px 16px;
+}
+
+.hist-entries .card-body h3 {
+  font-size: 17px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.hist-entries .card-body h3::after {
+  width: 26px;
+  margin-top: 6px;
+}
+
+.hist-entries .card-body p {
+  font-size: 12.5px;
+  line-height: 1.75;
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+}
+
+.hist-entries .tags span {
+  font-size: 11px;
+  padding: 2px 10px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 1000px) {
+  .hist-entries {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hist-entries {
+    grid-template-columns: 1fr;
+  }
+}
