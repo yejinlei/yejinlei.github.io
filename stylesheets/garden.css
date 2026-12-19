@@ -532,8 +532,13 @@ section {
 
 /* ===== 青史如镜 · 史书本体:第一排总览一行三卡 ===== */
 #history .cards {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.6fr 1fr 1fr;
   gap: 20px;
+}
+
+/* 总入口卡(上下五千年)加朱砂左标,与红楼未完同级突出 */
+#history .cards .card-lead {
+  border-left: 4px solid var(--cinnabar);
 }
 
 @media (max-width: 1000px) {
