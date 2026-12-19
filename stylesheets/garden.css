@@ -530,10 +530,16 @@ section {
   }
 }
 
-/* ===== 青史如镜 · 史书本体:一行两卡,卡片与图更紧凑 ===== */
+/* ===== 青史如镜 · 史书本体:第一排总览一行三卡 ===== */
 #history .cards {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+
+@media (max-width: 1000px) {
+  #history .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
